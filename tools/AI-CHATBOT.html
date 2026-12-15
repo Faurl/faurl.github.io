@@ -18,7 +18,7 @@
 	}
 	h2 {
 		color: white;
-		font-family: Bahnschrift; /*Helvetica, sans-serif*/
+		font-family: Helvetica, sans-serif; /*Helvetica, sans-serif*/
 		font-weight: normal;
 		font-stretch: ultra-expanded;
 	  	text-align: center;
@@ -29,11 +29,12 @@
 		display: grid;
   		place-items: center;
   		padding: 10%;
+  		padding-left: 30%; padding-right: 30%;
 	}
 	#disclaimer {
 		text-align: center;
-		font-family: Bahnschrift;
-		opacity: 20%;
+		font-family: Helvetica, sans-serif;
+		opacity: 25%;
 		font-size: 13px;
 		position: absolute;
 		bottom: 0; left: 0; right: 0;
@@ -45,7 +46,7 @@
 	#chatbot {
 		width: 400px;
 	}
-	.expand-chatbot {width: 800px !important;}
+	.expand-chatbot {width: 100% !important;}
 	.expand-chat {
 		opacity: 100% !important;
 		height: 360px !important;
@@ -68,7 +69,7 @@
 	#chat, #chatbot, h2, #userinput {}
 
 	#chat, #userinput {
-		font-family: Bahnschrift;
+		font-family:Helvetica, sans-serif;
 		width: 100%;
 		border:2.5px solid white;
 		box-sizing: border-box;
@@ -127,7 +128,6 @@
 		display: table;
 	}
 
-
 	.user-message, .answer, .thinking{padding: 7px; padding-left: 10px}
 
 	.user-message::before{content: "[You]: ";color: blueviolet;}
@@ -150,18 +150,30 @@
 		0% {transform:rotate(0deg);}
 		100% {transform:rotate(360deg);}
 	}
+
+	.cant-send {
+		background-color: inherit;
+		border-radius: 30px;
+		transition: 0.3s;
+	}
+
+	.cant-send:active {
+		background-color: purple;
+		transition: background-color 0s;
+	}
+
 </style>
 </head>
 <body>
 	<main>
 		<div id="chatbot">
-			<h2 id="header">Advanced AI assistant</h2>
+			<h2 id="header" class="cant-send">Advanced AI assistant</h2>
 			<div id="chat"></div>
 			<div id="input-cont">
 				<input id="userinput" placeholder="Type to start learning . . ." autofocus=true autocomplete="off"></input>
 			</div>
 		</div>
-		<span id="disclaimer">By using “Advanced AI assistant” you accept OpenAI’s <a href="./../docs/assistant-privacy-policy.html">Privacy Policy and Terms of Service</a>.</span>
+		<span id="disclaimer">By using “Advanced AI assistant” you accept OpenAl’s <a href="./../docs/assistant-privacy-policy.html">Privacy Policy and Terms of Service</a>.</span>
 	</main>
 </body>
 <script type="text/javascript">
@@ -179,22 +191,28 @@ function randomNum(min,max) {return Math.floor(Math.random() * (max - min)) + mi
 function bottomscroll(){chat.scrollTo(0, chat.scrollHeight);}
 
 userinput.addEventListener('keydown', function(event) {
-    if (event.key === 'Enter' && !userinput.value == '' && can_send == true) {
-        latest_message = userinput.value;
-        userinput.value = '';
-        randomAnswer();
+    if (event.key === 'Enter') {
+    	if (!userinput.value == '' && can_send == true) {
 
-	    if(expanded_thingies == false){
-	    		mainApp.classList.add("expand-chatbot");
-				header.classList.add("expand-h2");
-	    	setTimeout(function(){
-				chat.classList.add("expand-chat");
-	    		userinput.classList.add("expand-userinput");
-	    	},expand_time);
+        	latest_message = userinput.value;
+        	userinput.value = '';
+        	randomAnswer();
+	
+	    	if(expanded_thingies == false){
+	    			mainApp.classList.add("expand-chatbot");
+					header.classList.add("expand-h2");
+	    		setTimeout(function(){
+					chat.classList.add("expand-chat");
+	    			userinput.classList.add("expand-userinput");
+	    		},expand_time);
+	
+				expanded_thingies = true;
+			}
+    	} else if (can_send == false) {
 
-			expanded_thingies = true;
     	}
     }
+
     if (event.key === 'ArrowUp') {userinput.value = latest_message}
     if (event.key === 'ArrowDown') {userinput.value = ''}
 });

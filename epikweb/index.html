@@ -6,9 +6,7 @@
    <title>Epico</title>
    <style>
    	html {color-scheme: ;}
-   	body {
-   		overflow-x: hidden;
-   	}
+   	body {overflow-x: hidden;}
    	a { text-decoration: none; }
    	
 		/* Popup container */
@@ -84,105 +82,65 @@
 </head>
 
 <body>
-<h1 class="titlee">Venvenuty dü the BEsto Page Webbé >:D</h1>
-<div><font color="orange">a jajjajj</font></div>
-<div class="nav-link">
-
-		<div class="form-check form-switch">
-            <input type="text" id="darkmode-input" autocomplete="off">
-            <label>Dark Mode</label>
-            <a id="icon"><img id="hacker-img" src="../assets/media/image/hacker-meme.png" width = "80" height = "45" alt = "Haquer"></a>
-		</div>
-
-<script>
-const darkmode = document.getElementById("darkmode-input");
-const hackerImg = document.getElementById("hacker-img");
-const darkmode_inputs = ['Dark Mode', 'dark mode','Dark mode','dark Mode'];
-
-	//aplicar el modo oscuro si está guardado en localStorage
-function applyDarkMode() {
-   if (localStorage.getItem('dark-mode') === 'enabled') {
-      document.documentElement.style.setProperty('color-scheme', 'dark');
-      hackerImg.src="../assets/media/image/O.png";
-   }
-}
-	//cargar valor guardado
-function loadInputValue() {
-   const savedInputValue = localStorage.getItem('input-value');
-   if (savedInputValue) {
-      darkmode.value = savedInputValue; // Restablecer el valor en el input
-   }
-}
-applyDarkMode();
-loadInputValue();
-
-darkmode.addEventListener('keyup', function() {
-	if (darkmode_inputs.includes(this.value)) {
-	   document.documentElement.style.setProperty('color-scheme', 'dark');
-	   localStorage.setItem('dark-mode', 'enabled');
-	   localStorage.setItem('input-value', this.value); // guardar valor del input en localStorage
-	   hackerImg.src="../assets/media/image/O.png";
-	} else {
-	   document.documentElement.style.setProperty('color-scheme', 'light');
-	   localStorage.setItem('dark-mode', 'disabled');
-	   localStorage.setItem('input-value', '');
-	   hackerImg.src="../assets/media/image/hacker-meme.png";
-	}
-});
-</script>
-</div>
+<header>
+	<h1 class="titlee">Venvenuty dü the BEsto Page Webbé >:D</h1>
+	<div><font color="orange">a jajjajj</font></div>
+	<div class="nav-link">
+				<div class="form-check form-switch">
+		            <input type="text" id="darkmode-input" autocomplete="off">
+		            <label>Dark Mode</label>
+		            <a id="icon"><img id="hacker-img" src="../assets/media/image/hacker-meme.png" width = "80" height = "45" alt = "Haquer"></a>
+				</div>
+		<script>
+		const darkmode = document.getElementById("darkmode-input");
+		const hackerImg = document.getElementById("hacker-img");
+		const darkmode_inputs = ['Dark Mode', 'dark mode','Dark mode','dark Mode'];
+		
+			//aplicar el modo oscuro si está guardado en localStorage
+		function applyDarkMode() {
+		   if (localStorage.getItem('dark-mode') === 'enabled') {
+		      document.documentElement.style.setProperty('color-scheme', 'dark');
+		      hackerImg.src="../assets/media/image/O.png";
+		   }
+		}
+			//cargar valor guardado
+		function loadInputValue() {
+		   const savedInputValue = localStorage.getItem('input-value');
+		   if (savedInputValue) {
+		      darkmode.value = savedInputValue; // Restablecer el valor en el input
+		   }
+		}
+		applyDarkMode();
+		loadInputValue();
+		
+		darkmode.addEventListener('keyup', function() {
+			if (darkmode_inputs.includes(this.value)) {
+			   document.documentElement.style.setProperty('color-scheme', 'dark');
+			   localStorage.setItem('dark-mode', 'enabled');
+			   localStorage.setItem('input-value', this.value); // guardar valor del input en localStorage
+			   hackerImg.src="../assets/media/image/O.png";
+			} else {
+			   document.documentElement.style.setProperty('color-scheme', 'light');
+			   localStorage.setItem('dark-mode', 'disabled');
+			   localStorage.setItem('input-value', '');
+			   hackerImg.src="../assets/media/image/hacker-meme.png";
+			}
+		});
+		</script>
+	</div>
+</header>
 <div class="popup" onclick="clickhere()">Click Here
   <span class="popuptext" id="Popup">fciriwuwuiruwhruweywkkbeucdwuinñ</span>
 </div>
 <div>
 	<iframe src="../three.js/apps/for-mainpage.html"></iframe>
 </div>
-
-<header>
-   <section style="margin-top: 20px;">
-   <a id="logo" href="https://rb.gy/gqldkr">
-      <img src="./../assets/media/image/webgif/mr-stereo.gif" style="width:180px!important; margin-left: 20px;background-color: red;">
-      <img src="./../assets/media/image/walk.gif">
-      <img src="big-alfredo.png">
-      <img src="https://c.tenor.com/bNLdWjv-mMUAAAAS/dead-chat-xd-dead-cat-xd.gif" style="height:100px!important;">
-      <img src="pixel-ninja.gif" style="width:200px!important;">
-      <img src="big-alfredo.png">
-      <img src="meme-shaggy.gif">
-      <img src="dog-dance.gif">
-      <img src="big-alfredo.png">
-      <img src="https://c.tenor.com/1xY430P9J7EAAAAd/brandon-rodriguez.gif">
-      <img src="rtx-minecraft.gif">
-      <img src="big-alfredo.png">
-      <img src="kids-cartoons.jpg">
-      <img src="big-alfredo.png">
-      <img src="there.jpg">
-      <img src="big-alfredo.png">
-      <img src="robotobama.gif">
-      <img src="big-alfredo.png">
-      <img src="https://c.tenor.com/-YA82G77g3IAAAAd/bruh-gpo.gif">
-      <img src="big-alfredo.png">
-      <img src="big-alfredo.png">
-      <img src="./../assets/media/image/why-so-serious.gif">
-      <img src="big-alfredo.png">
-      <img src="big-alfredo.png">
-      <img src="big-alfredo.png">
-      <img src="big-alfredo.png">
-      <img src="big-alfredo.png">
-      <img src="big-alfredo.png">
-      <img src="big-alfredo.png">
-   </a>
+<script src="./media.js"></script>
+   <section style="margin-top: 20px;" id=images>
+   	<img src="/assets/media/image/saulgoodman.png">
    </section>
-</header>
-<!--<script nomodule="">window.MSInputMethodContext && document.documentMode && document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-ie11@5/css/bootstrap-ie11.min.css"><script src="https://cdn.jsdelivr.net/npm/ie11-custom-properties@4/ie11CustomProperties.min.js"><\/script>');
-</script>
--->
 <script>
-// when click on div, open popup
-function clickhere() {
-	var popup = document.getElementById("Popup");
-	popup.classList.toggle("show");
-}
-
+const images = document.getElementById("images");
 const url = new URL(window.parent.location.href);
 function checkParams(){
 	if(!url.searchParams.has('noalert')){
@@ -190,10 +148,13 @@ function checkParams(){
 	} else {
 		console.log('Alert disabled');
 	}
+	if (!url.searchParams.has('nogifs')) {
+		images.innerHTML = media;
+	}
 }
 
 const useful_tips = {
-  0:'¡Consejo diario! 🕊️🕊️🕊️\n\n¿Sabías que puedes añadir el parámetro "?noalert" después de "https://faurl.github.io/" para desactivar la alerta de consentimiento de datos?\n\n\n(Al permanecer oculta se aceptará automáticamente).'
+  0:'¡Consejo diario! 🕊️🕊️🕊️\n\n¿Sabías que puedes añadir el parámetro "?noalert" al final de la url de la página para desactivar la alerta de consentimiento de datos?\n\n\n(Al permanecer oculta se aceptará automáticamente).'
 };
 function usefulTip(){
   e = Math.floor(Math.random()*100)+1;
@@ -205,6 +166,11 @@ window.onload=(event)=>{
  	usefulTip();
 };
 
+// when click on div, open popup
+function clickhere() {
+	var popup = document.getElementById("Popup");
+	popup.classList.toggle("show");
+}
 </script>
 </body>	
 <html>

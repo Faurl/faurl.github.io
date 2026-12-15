@@ -6,19 +6,25 @@
 	@import url("../assets/css/usedcolors.css");
 	:root{
 		--bg:#1f3535;  /*rgba(39, 66, 66, 1)*/;
+		--bg-darker:#1b3030;
 		--light-bg:#2B4A4A;
 	}
+	@font-face{
+    	font-family: msgothic;
+        src: url("./../assets/fonts/PixelOperator.ttf");
+    }
 	body {
 		background-color:var(--bg);
-		font-family: MS Gothic;
+		background-repeat: repeat;
+		font-family: msgothic;
 		color:white;
-		font-size: 130%;
+		font-size: 200%;
 		margin: 0 auto;
       	max-width: 1600px;
 	}
 
 	main{
-		padding: 3em;
+		padding: 1em;
 		padding-top: 2em;
 		display: flex;
 		flex-wrap: wrap;
@@ -27,35 +33,38 @@
 	}
 
 	.visual-help {
-		width:100px; opacity: 100;
+		width:100px; opacity: 50%;
 		margin-left: 13px; padding-top: 20px;
 		bottom: 0;
 		right: 0;
-
+		transition: .2s;
+		filter: grayscale(60%);
 	}
+	.visual-help:hover {cursor: auto;}
 
 	section {
 		flex:1 1 250px;
 		transition: .05s;
-		outline: 2px dashed #3c6666;
+		outline: .3vh dashed #3c6666;
 		padding-bottom: 10px;
 	}
 
 	section:hover {
 		background-color: var(--light-bg);
-		outline: 2px solid #3c6666;
+		outline-style:solid;
 
-		.visual-help{opacity: 100;}
+		.visual-help{opacity: 100%; transform: scale(1.6) translateY(14%) translateX(-15%); rotate: -20deg; filter: grayscale(0);}
 	}
 
 	h2 {
-		font-family:Consolas;margin:0;margin-bottom:7px;margin-top:0;
+		font-family:monospace;margin:0;margin-bottom:7px;margin-top:0;
 		background-color: #3c6666;display:table;
 		padding-left:5px; padding-right: 5px
 	}
 
 	.mid:before{content: "├ "}
 	.end:before{content: "└ "}
+	.sep:before{content: "│ "; display: inline-block;}
 
 	a{text-decoration:none;}
 	a:link, a:visited{color: var(--pink1);text-shadow:2px 2px 2px black;}
@@ -75,22 +84,23 @@
 		100%{content: " 👀";}
 	}
 
-	.compuer-red-eyes:hover{filter: hue-rotate(9rad) saturate(500%);}
+	.compuer-red-eyes:hover{filter: hue-rotate(9rad) saturate(500%) !important;}
 
 </style>
 </head>
 <body>
 <main>
+	<base target="">
 	<section id="converters">
 		<h2>converters</h2>
 		<p class="mid"><a href="encoder.html">Codificador</a></p>
 		<p class="mid"><a href="wplace_wait_time.html">WPlace wait time</a></p>
-		<br/>
+		<br>
 		<p class="mid"><a href="AES-encryptt">AES-256 Crypt</a></p>
 		<p class="mid"><a href="binary.html">Binary</a></p>
 		<p class="mid"><a href="base64.html">Base64</a></p>
 		<p class="end"><a href="hex.html">Hexadecimal</a></p>
-		<img src="./../assets/media/image/webgif/2_computers.gif" style="width: 120px !important;" class="visual-help">
+		<img src="./../assets/media/image/webgif/2_computers.gif" style="width: 140px;" class="visual-help">
 	</section>
 
 	<section id="time">
@@ -98,7 +108,7 @@
 		<p class="mid"><a href="mtos.html">Mins to Secs</a></p>
 		<p class="mid"><a href="mtomil.html">Mins to Milisecs</a></p>
 		<p class="end"><a href="stomin.html">Secs to Mins</a></p>
-		<img src="./../assets/media/image/webgif/clock.gif" class="visual-help">
+		<a href="https://inv.nadeko.net/watch?v=uuFHRgwTv10"><img src="./../assets/media/image/webgif/clock.gif" class="visual-help"></a>
 	</section>
 
 	<section id="qr">
@@ -122,17 +132,19 @@
 
 	<section id="media-players">
 		<h2>media players</h2>
-		<p class="mid"><a target="_blank" href="twitch-lightweight-player.html">Twitch Lightweight Player</a></p>
-		<p class="end"><a target="_blank" href="yt-lightweight-player">Youtube Lightweight Player</a></p>
-		<img src="./../assets/media/image/webgif/mr-stereo.gif" class="visual-help">
+		<p class="mid"><a href="twitch-lightweight-player.html">Twitch Lightweight Player</a></p>
+		<p class="mid"><a href="yt-lightweight-player">Youtube Lightweight Player</a></p>
+		<p class="end"><a href="../yt-music-player">YT Playlist Music Player</a></p>
+		<img src="./../assets/media/image/webgif/mr-stereo.gif" class="visual-help" style="width: 120px;">
 	</section>
 
 	<section id="xd-file">
 		<h2>.xd file</h2>
-		<p class="mid"><a href="./xd-file/converter.html" target="_blank">.xd Converter</a></p>
+		<p class="mid"><a href="./xd-file/converter.html">.xd Converter</a></p>
 		<p class="end"><a href="./xd-file/viewer.html">.xd Viewer</a></p>
 		<img src="./../assets/media/image/webgif/rainbowXD.gif" class="visual-help">
 	</section>
 </main>
+<!-- <img src="../epikweb/meme-shaggy.gif" style="bottom:0; right:0; width: 300px; position: absolute;"> -->
 </body>
 </html>

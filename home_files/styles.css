@@ -60,6 +60,7 @@ a { text-decoration: none; }
 #panel {
   display: none;
   overflow: hidden;
+  white-space: nowrap;
   position: absolute;
   z-index: 3;
   /*
@@ -74,11 +75,6 @@ a { text-decoration: none; }
 #panel:hover {
   opacity: 100%;
   transition-duration: 0.2s;
-}
-#panel-chiquito {
-  width: 110px;
-  border-bottom: 3px solid gray;
-  z-index: 3;
 }
 #panel-button button {
   display: block;
@@ -101,11 +97,18 @@ a { text-decoration: none; }
 #panel-button {
   border-bottom: 4px solid gray;
 }
+
+#panel-chiquito {
+  width: 110px;
+  border-bottom: 3px solid gray;
+  z-index: 3;
+}
+/*#panel-chiquito:hover{width: 120px}*/
 #panel-chiquito button {
   display: block;
   cursor: pointer;
   padding: 4px;
-  width: 110px;
+  width: 100%;
   background-color: pink; /*BBD8E5*/
   border: 2px solid gray;
   border-left: 4px solid gray;
@@ -121,6 +124,7 @@ a { text-decoration: none; }
   border-bottom-width: 3px;
   transition-duration: 0.1s;
 }
+
 #music-ext-window {
   width: 20px !important;
   height: 20px !important;
@@ -159,9 +163,9 @@ a { text-decoration: none; }
   transition: 0.5s;
 }
 #MinToMils:hover #milisecs {
-  font-size: 90%;
+  font-size: 140%;
   color: yellow;
-  text-shadow: 1px 1px black;
+  text-shadow: 2px 2px 1.5px black;
 }
 
 #alltools-button:hover #thumbsup {
