@@ -39,7 +39,7 @@ contenedorWeb.addEventListener('mouseover', function() {
   timeout = setTimeout(function() {
     if (activemenu === true) {
       togglePanel();}
-  }, 200); // 1000 = 1s
+  }, 500); // 1000 = 1s
 });
 
 
