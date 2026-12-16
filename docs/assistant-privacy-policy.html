@@ -26,8 +26,10 @@
 	img{margin: 10px 0 0 0;}
 
 	#thing{
-		/*background-color:brown;*/
-		position:relative;display:table;margin:0px /*20px*/;padding:20px;
+		z-index: 0;
+		background-color:brown;
+		position:relative;margin:0px /*20px*/;padding:20px;
+		width: 30%;
 	}
 
 </style>
@@ -38,40 +40,43 @@
 		<br>
 		<br>
 		<p>hello</p>
-		<img src="../assets/media/image/mrfrog.jpg" width="100px">
+		<script>const assets="../assets/media/image/"</script>
+		<img src="../assets/media/image/mrfrog.jpg" width="100px"
+			onmouseover="imgswap(this,assets+'mrfrog_open.jpg')"
+			onmouseleave="imgswap(this,assets+'mrfrog.jpg')"
+			onclick="spin(this)"
+		>
 	</div>
-	<div id="bg" onclick="spin();" title="cilck to spin"></div>
+	<div id="bg" onclick="spin(this);" title="cilck to spin"></div>
 <script>
-const bg = document.getElementById("bg");
+function imgswap(img,swap) {img.src=swap;}
 
 let canflip = 0;
 let speed = 3000;
 
-function spin(){
+function spin(elem){
 
 	if(canflip==0) {
 
-		bg.classList.add("spin180");
+		elem.classList.add("spin180");
 
 		setTimeout(function(){
-			bg.classList.add("rotate180");
-			bg.classList.remove("spin180");
+			elem.classList.add("rotate180");
+			elem.classList.remove("spin180");
 			canflip++;
 		},speed);
 
 	} else if(canflip>0){
 
-		bg.classList.remove("rotate180");
-		bg.classList.add("spin360");
+		elem.classList.remove("rotate180");
+		elem.classList.add("spin360");
 
 		setTimeout(function(){
-			bg.classList.remove("spin360");
+			elem.classList.remove("spin360");
 			canflip=0;
 		},speed);
 	}
 }
-
-//window.onload = function(){spin();}
 
 </script>
 </body>

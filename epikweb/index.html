@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html>
 <head>
-   <link rel="icon" href="./assets/media/icons/faurl4web.ico">
+   <link rel="icon" href="/assets/media/icons/faurl4web.ico">
    <meta charset="utf-8">
    <title>Epico</title>
    <style>
+   	@import url('../assets/css/usedcolors.css');
    	html {color-scheme: ;}
    	body {overflow-x: hidden;}
    	a { text-decoration: none; }
@@ -55,14 +56,14 @@
 		animation: fadein 1s;
 		}
 		
-		iframe {
+		#cubilete iframe {
 			position: absolute;
 			transform: translateY(-80%) translateX(320%);
 			border: none;
 			text-align: right;
 		}
 		@media (max-width: 1197px) {
-			iframe {
+			#cubilete iframe {
 				position: absolute;
 				transform: translateY(-85%);
 				right: 50px;
@@ -77,6 +78,59 @@
 		section img{
 			height: 300px;
 		}
+		/*img:hover{
+			animation: XDD .2s infinite;
+		}*/
+
+		#papafunk{
+			position: absolute;
+			margin: 15px 20px 15px 15px;
+			padding: 0;
+			top: 0;
+			right: 0px;
+			height: 300px;
+			width: 70px;
+			/*border: 1px solid red;*/
+		}
+		#papafunk table, tr {
+			width: 100%;
+			height: 100%;
+		}
+		
+		#papafunk td {
+			text-align: right;
+			vertical-align: top;
+
+			/*border: 1px solid red;*/
+		}
+		#papafunk td:nth-child(2){width: 5px;padding-left: 3px}
+
+		.slider {
+			height: 100%;
+			width: 5px;
+			background-color: gray;
+			
+		}
+		.slider:hover{cursor: pointer;}
+
+		.slider::-webkit-slider-thumb{
+			 -webkit-appearance: none;
+			appearance: none;
+			width: 20px;
+			height: 20px;
+			background: gray;
+			border-radius: 0;
+			border: none;
+		}
+		.slider::-moz-range-thumb{
+			width: 15px;
+			height: 15px;
+			background-color: darkgray;
+			border-radius: 0;
+			border: none;
+		}
+
+		#speed-display{opacity:0;}
 
 </style>
 </head>
@@ -85,7 +139,7 @@
 <header>
 	<h1 class="titlee">Venvenuty dü the BEsto Page Webbé >:D</h1>
 	<div><font color="orange">a jajjajj</font></div>
-	<div class="nav-link">
+	<div class="dark-mode">
 				<div class="form-check form-switch">
 		            <input type="text" id="darkmode-input" autocomplete="off">
 		            <label>Dark Mode</label>
@@ -94,36 +148,46 @@
 		<script>
 		const darkmode = document.getElementById("darkmode-input");
 		const hackerImg = document.getElementById("hacker-img");
-		const darkmode_inputs = ['Dark Mode', 'dark mode','Dark mode','dark Mode'];
+		const darkmode_input = 'dark mode';
 		
+		function setDarkModeStyles(){
+			document.body.style.setProperty('background-color', '#1d1b22');
+		  document.body.style.setProperty('color', 'white');
+		}
+		function setLightModeStyles(){
+			document.body.style.setProperty('background-color', 'white');
+		  document.body.style.setProperty('color', 'black');
+		}
+
 			//aplicar el modo oscuro si está guardado en localStorage
 		function applyDarkMode() {
 		   if (localStorage.getItem('dark-mode') === 'enabled') {
-		      document.documentElement.style.setProperty('color-scheme', 'dark');
+		      // document.documentElement.style.setProperty('color-scheme', 'dark');
+		   		setDarkModeStyles();
 		      hackerImg.src="../assets/media/image/O.png";
 		   }
 		}
 			//cargar valor guardado
 		function loadInputValue() {
-		   const savedInputValue = localStorage.getItem('input-value');
-		   if (savedInputValue) {
-		      darkmode.value = savedInputValue; // Restablecer el valor en el input
+		   	const savedInputValue = localStorage.getItem('input-value');
+		   	if (savedInputValue) {
+		    	darkmode.value = savedInputValue;
 		   }
 		}
 		applyDarkMode();
 		loadInputValue();
 		
 		darkmode.addEventListener('keyup', function() {
-			if (darkmode_inputs.includes(this.value)) {
-			   document.documentElement.style.setProperty('color-scheme', 'dark');
-			   localStorage.setItem('dark-mode', 'enabled');
-			   localStorage.setItem('input-value', this.value); // guardar valor del input en localStorage
-			   hackerImg.src="../assets/media/image/O.png";
+			if (this.value.toLowerCase() === darkmode_input) {
+			   	setDarkModeStyles();
+			   	localStorage.setItem('dark-mode', 'enabled');
+			   	localStorage.setItem('input-value', this.value); // guardar valor del input en localStorage
+			   	hackerImg.src="../assets/media/image/O.png";
 			} else {
-			   document.documentElement.style.setProperty('color-scheme', 'light');
-			   localStorage.setItem('dark-mode', 'disabled');
-			   localStorage.setItem('input-value', '');
-			   hackerImg.src="../assets/media/image/hacker-meme.png";
+					setLightModeStyles();
+			   	localStorage.setItem('dark-mode', 'disabled');
+			   	localStorage.setItem('input-value', '');
+			   	hackerImg.src="../assets/media/image/hacker-meme.png";
 			}
 		});
 		</script>
@@ -132,9 +196,13 @@
 <div class="popup" onclick="clickhere()">Click Here
   <span class="popuptext" id="Popup">fciriwuwuiruwhruweywkkbeucdwuinñ</span>
 </div>
-<div>
+
+<!-- CUBILETE -->
+<div id="cubilete">
 	<iframe src="../three.js/apps/for-mainpage.html"></iframe>
 </div>
+
+<!-- IMAGENES -->
 <script src="./media.js"></script>
    <section style="margin-top: 20px;" id=images>
    	<img src="/assets/media/image/saulgoodman.png">
@@ -148,11 +216,47 @@ function checkParams(){
 	} else {
 		console.log('Alert disabled');
 	}
-	if (!url.searchParams.has('nogifs')) {
+
+	if (!url.searchParams.has("noimgs")) {
 		images.innerHTML = media;
 	}
 }
+</script>
 
+<!-- TOP RIGHT SLIDER hola jejejeejjje -->
+<div id="papafunk">
+	<table>
+		<tr>
+			<td id="speed-display"></td>
+			<td>
+				<input type="range" min="0" max="20" value="0" class="slider" id="speed-slider" orient=vertical oninput="SpeedSliderUpdate()">
+			</td>
+		</tr>
+	</table>
+</div>
+<script>
+	const speedSlider = document.getElementById("speed-slider");
+	const speedSlider_display = document.getElementById("speed-display");
+	speedSlider.value=0;
+	speedSlider_display.innerHTML=speedSlider.value;
+
+	function SpeedSliderUpdate(){
+		num=((speedSlider.max-speedSlider.value)+1)/8;
+		max=((speedSlider.max-speedSlider.min)+1)/8;
+		console.log(num);
+		if (num==max) {num=0};
+
+		anim='XDD '+num+'s infinite';
+		for (var i = 0; i < document.images.length; i++) {
+			document.images[i].style.animation=anim;
+		}
+		speedSlider_display.innerHTML=num;
+		speedSlider_display.style.setProperty('opacity',(speedSlider.value*10)+'%')
+	}
+</script>
+
+<!-- VARIOS -->
+<script>
 const useful_tips = {
   0:'¡Consejo diario! 🕊️🕊️🕊️\n\n¿Sabías que puedes añadir el parámetro "?noalert" al final de la url de la página para desactivar la alerta de consentimiento de datos?\n\n\n(Al permanecer oculta se aceptará automáticamente).'
 };

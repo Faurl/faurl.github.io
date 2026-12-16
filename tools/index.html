@@ -53,7 +53,10 @@
 		background-color: var(--light-bg);
 		outline-style:solid;
 
-		.visual-help{opacity: 100%; transform: scale(1.6) translateY(14%) translateX(-15%); rotate: -20deg; filter: grayscale(0);}
+		.visual-help{
+			opacity: 100%;
+			transform: scale(1.6) translateY(14%) translateX(-15%); rotate: -20deg; filter: grayscale(0);
+		}
 	}
 
 	h2 {
@@ -85,6 +88,24 @@
 	}
 
 	.compuer-red-eyes:hover{filter: hue-rotate(9rad) saturate(500%) !important;}
+
+	@keyframes XDD {
+		0%{transform: scale(1.0)}
+		50%{transform: scaleX(1.6)}
+		100%{transform: scale(1.0)}
+	}
+	/*@keyframes XDD {
+		0%{transform: scaleX(1.0)}
+		20%{transform: scaleX(1.0)}
+		70%{transform: scaleX(2.5)}
+		80%{transform: scaleX(0.3)}
+		90%{transform: scaleX(1.15)}
+		93%{transform: scaleX(1.0)}
+		98%{transform: scaleX(1.03)}
+		100%{transform: scaleX(1.0)}
+	}*/
+
+	#qr:hover img{animation: XDD 5s infinite;}
 
 </style>
 </head>

@@ -173,7 +173,7 @@ a { text-decoration: none; }
 #MinToMils:hover #milisecs {
   font-size: 140%;
   color: yellow;
-  text-shadow: 2px 2px 1.3px black;;margin-top: -5px;
+  text-shadow: 2px 2px 1.5px black;;margin-top: -5px;
 }
 
 #alltools-button:hover #thumbsup {
@@ -208,7 +208,14 @@ a { text-decoration: none; }
   transform:translateX(80px) translateY(-26px) !important;
   height:17px;
   /*margin:0 0 0 4px;*/
-  }
+}
+
+.in-new-tab:after{
+  content: 🡭;
+
+}
+
+
 .in-new-tab:hover {
   background-color: white;
 }

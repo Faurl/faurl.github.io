@@ -1,0 +1,1 @@
+function imgswap(img,swap) {img.src=swap;}

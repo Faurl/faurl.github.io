@@ -2,3 +2,11 @@
   --pink1: rgb(255, 130, 167);
   --epikpink: #ff006d;
 }
+
+@keyframes XDD {
+    0%{transform: scale(1.0)}
+    25%{transform: scaleY(1.6)}
+    50%{transform: scale(1.0)}
+    75%{transform: scaleX(1.6)}
+    100%{transform: scale(1.0)}
+}
