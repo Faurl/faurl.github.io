@@ -164,12 +164,12 @@
 		  hackerImg.src="../assets/media/image/hacker-meme.png";
 		}
 
-			//cargar valor guardado
+		//cargar valor guardado
 		function loadInputValue() {
 		   	const savedInputValue = localStorage.getItem('input-value');
 		   	if (savedInputValue) {
 		    	darkmode.value = savedInputValue;
-		   }
+		    }
 		}
 
 			//aplicar el modo oscuro si está guardado en localStorage
@@ -179,11 +179,15 @@
 		   		setDarkModeStyles();
 		   		loadInputValue();
 		      hackerImg.src="../assets/media/image/O.png";
-		   }
+		   } else {
+		      // remove localStorage keys if not used.
+		   		localStorage.removeItem('input-value');
+		   		localStorage.removeItem('dark-mode');
+		   	}
 		}
 
 		// applyDarkMode() y loadInputValue() se ejecutan al cargar la página.
-		// no estan abajito del todo para que carguen antes.)
+		// no estan abajito del todo en 'window.onload' para que carguen antes.
 		applyDarkMode();
 		
 		darkmode.addEventListener('keyup', function() {
@@ -263,8 +267,21 @@ function checkParams(){
 			document.images[i].style.animation=anim;
 		}
 		speedSlider_display.innerHTML=num;
-		speedSlider_display.style.setProperty('opacity',(speedSlider.value*10)+'%')
+		speedSlider_display.style.setProperty('opacity',(speedSlider.value*10)+'%');
+
+		// save to local storage
+		localStorage.setItem('speed_slider_state', speedSlider.value);
+		// remove if 0
+		if (speedSlider.value==0 && localStorage.speed_slider_state) {localStorage.removeItem('speed_slider_state')}
 	}
+	function loadSliderState() {
+		let state = localStorage.getItem('speed_slider_state');
+		if (state) {
+			speedSlider.value=state;
+			SpeedSliderUpdate();
+		}
+	}
+	//update slider en window.onload
 </script>
 
 <!-- VARIOS -->
@@ -286,7 +303,10 @@ function clickhere() {
 window.onload=(event)=>{
 	checkParams();
  	usefulTip();
+ 	loadSliderState();
 };
+
+document.cookie="bart";
 </script>
 </body>	
 <html>
