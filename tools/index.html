@@ -32,15 +32,6 @@
 		white-space: nowrap;
 	}
 
-	.visual-help {
-		width:100px; opacity: 50%;
-		margin-left: 13px; padding-top: 20px;
-		bottom: 0;
-		right: 0;
-		transition: .2s;
-		filter: grayscale(60%);
-	}
-	.visual-help:hover {cursor: auto;}
 
 	section {
 		flex:1 1 250px;
@@ -53,13 +44,43 @@
 		background-color: var(--light-bg);
 		outline-style:solid;
 
-		.visual-help{
+		.visual-help-cont{
 			opacity: 100%;
-			transform: scale(1.6) translateY(14%) translateX(-15%);
-			rotate: -20deg;
 			filter: grayscale(0);
+			transform: scale(1.6) translateY(18%) translateX(-15%);
 		}
 	}
+
+	.visual-help-cont {
+		/*border: 1px solid red;*/
+		display: table;
+		width:100px; opacity: 50%;
+		margin-left: 13px;
+		margin-top: 20px;
+		transition: .2s;
+		opacity: 100%;
+		/*filter: grayscale(60%);*/
+	}
+	.visual-help{
+		width: 100%;
+		transition: .3s;
+	}
+
+	#converters:hover .visual-help-cont{transform: scale(2.0) translateY(13px) translateX(0px)}
+	#converters:hover .visual-help {animation: pipon 1.3s ease-in-out infinite;}
+
+	#time:hover .visual-help {animation: pinspin 60s linear infinite;}
+
+	#qr:hover .visual-help{animation: XDD 5s linear infinite;}
+	#qr:hover .visual-help-cont{rotate: -20deg;}
+
+	#media-players:hover .visual-help-cont {rotate: -20deg; animation: wakl 10s ease-in infinite;}
+	#media-players:hover .visual-help {transform: translateY(10px);}
+
+	#xd-file:hover .visual-help-cont {margin-top: 30px; animation: xd 1s; animation-fill-mode: forwards;}
+
+	#unsorted:hover .visual-help-cont{animation: bouc .8s 2;transform: none;}
+	#unsorted:hover .visual-help{animation: rotrot 3s 1; width: 200px}
 
 	h2 {
 		font-family:monospace;margin:0;margin-bottom:7px;margin-top:0;
@@ -92,10 +113,53 @@
 	.compuer-red-eyes:hover{filter: hue-rotate(9rad) saturate(500%) !important;}
 
 	@keyframes XDD {
-		0%{transform: scale(1.0)}
-		50%{transform: scaleX(1.6)}
+		0%	{transform: scale(1.0)}
+		50%	{transform: scaleX(1.6)}
 		100%{transform: scale(1.0)}
 	}
+	@keyframes pipon {
+		0%	{transform: translateX(0px)}
+		50%	{transform: translateX(80px)}
+		100%{transform: translateX(0px)}
+	}
+	@keyframes pinspin {
+		0%	{rotate: 0deg}
+		100%{rotate: 360deg}
+	}
+	@keyframes wakl {
+		0%	{transform: scale(1.0)}
+		97%	{transform: scale(3.0) translateY(10px)}
+		98%{transform: scale(5.0)}
+		100%{transform: scale(1.0)}
+	}
+	@keyframes xd {
+		0% {transform: scale(1.0)}
+		35% {transform: scale(4.0)}
+		50% {rotate: 720deg}
+		60% {transform: scale(.5)}
+		75% {transform: scale(1.0)}
+		100% {rotate: 1420deg}
+	}
+	@keyframes bouc {
+		0% {transform: scale(1.0)}
+		35% {transform: scaleX(2.0);margin-top: 30px;}
+		50% {transform: scale(1.0)}
+		75% {transform: scaleY(2.0)}
+		100% {transform: scale(1.0)}
+	}
+	@keyframes rotrot {
+		0% {transform: rotate(0deg)}
+		40% {transform: rotateY(-720deg) rotateX(720deg)}
+		80% {transform: rotate(0deg) rotateZ(45deg)}
+		100% {transform: rotateY(720deg) rotateX(-720deg)}
+	}
+
+	/*@keyframes 👁️👁️ {
+		from {transform: scale(1.0)}
+		to {transform: scale(7.0) translateY(40%) translateX(-70%);}
+
+	}*/
+
 	/*@keyframes XDD {
 		0%{transform: scaleX(1.0)}
 		20%{transform: scaleX(1.0)}
@@ -106,8 +170,6 @@
 		98%{transform: scaleX(1.03)}
 		100%{transform: scaleX(1.0)}
 	}*/
-
-	#qr:hover img{animation: XDD 5s infinite;}
 
 </style>
 </head>
@@ -123,7 +185,9 @@
 		<p class="mid"><a href="binary.html">Binary</a></p>
 		<p class="mid"><a href="base64.html">Base64</a></p>
 		<p class="end"><a href="hex.html">Hexadecimal</a></p>
-		<img src="./../assets/media/image/webgif/2_computers.gif" style="width: 140px;" class="visual-help">
+		<div class="visual-help-cont">
+			<img src="./../assets/media/image/webgif/2_computers.gif" style="width: 140px;" class="visual-help">
+		</div>
 	</section>
 
 	<section id="time">
@@ -131,14 +195,18 @@
 		<p class="mid"><a href="mtos.html">Mins to Secs</a></p>
 		<p class="mid"><a href="mtomil.html">Mins to Milisecs</a></p>
 		<p class="end"><a href="stomin.html">Secs to Mins</a></p>
-		<a href="https://inv.nadeko.net/watch?v=uuFHRgwTv10"><img src="./../assets/media/image/webgif/clock.gif" class="visual-help"></a>
+		<div class="visual-help-cont">
+			<a href="https://inv.nadeko.net/watch?v=uuFHRgwTv10"><img src="./../assets/media/image/webgif/clock.gif" class="visual-help"></a>
+		</div>
 	</section>
 
 	<section id="qr">
 		<h2>QR</h2>
 		<p class="mid"><a href="./qr/generator.html">Generator</a></p>
 		<p class="end"><a href="./qr/reader.html">Reader</a></p>
-		<img src="./../assets/media/image/webgif/computer-red-eyes.gif" class="compuer-red-eyes visual-help">
+		<div class="visual-help-cont">
+			<img src="./../assets/media/image/webgif/computer-red-eyes.gif" class="compuer-red-eyes visual-help">
+		</div>
 		<!--<a href="./qr/param.html">
 			<img src="./../assets/media/image/webgif/computer-red-eyes.gif" class="compuer-red-eyes visual-help">
 		</a>-->
@@ -150,7 +218,9 @@
 		<p class="mid"><a href="crono.html">Cronómetro</a></p>
 		<p class="mid"><a href="json-text-adapter.html">json-text-adapter</a></p>
 		<p class="end"><a href="AI-CHATBOT.html">AI Chatbot</a></p>
-		<img src="./../assets/media/image/webgif/teeth-fill.gif" class="visual-help">
+		<div class="visual-help-cont">
+			<img src="./../assets/media/image/webgif/teeth-fill.gif" class="visual-help">
+		</div>
 	</section>
 
 	<section id="media-players">
@@ -158,14 +228,18 @@
 		<p class="mid"><a href="twitch-lightweight-player.html">Twitch Lightweight Player</a></p>
 		<p class="mid"><a href="yt-lightweight-player">Youtube Lightweight Player</a></p>
 		<p class="end"><a href="../yt-music-player">YT Playlist Music Player</a></p>
-		<img src="./../assets/media/image/webgif/mr-stereo.gif" class="visual-help" style="width: 120px;">
+		<div class="visual-help-cont">
+			<img src="./../assets/media/image/webgif/mr-stereo.gif" class="visual-help" style="width: 120px;">
+		</div>
 	</section>
 
 	<section id="xd-file">
 		<h2>.xd file</h2>
 		<p class="mid"><a href="./xd-file/converter.html">.xd Converter</a></p>
 		<p class="end"><a href="./xd-file/viewer.html">.xd Viewer</a></p>
-		<img src="./../assets/media/image/webgif/rainbowXD.gif" class="visual-help">
+		<div class="visual-help-cont">
+			<img src="./../assets/media/image/webgif/rainbowXD.gif" class="visual-help">
+		</div>
 	</section>
 </main>
 <!-- <img src="../epikweb/meme-shaggy.gif" style="bottom:0; right:0; width: 300px; position: absolute;"> -->

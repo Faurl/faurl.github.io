@@ -3,7 +3,7 @@
     #background-img{
       z-index: -1;
       filter: blur(5px);
-      background-image: url(../../assets/media/image/bg/binary1.png);
+      background-image: url(../../assets/media/image/bg/binary1.webp);
       background-repeat: round;
       background-size: cover;
       top: 0; left: 0;

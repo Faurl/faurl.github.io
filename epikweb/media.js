@@ -1,5 +1,5 @@
 const media=`
-   <a id="logo" href="https://rb.gy/gqldkr">
+   <a id="logo" href="g.html">
       <img src="./../assets/media/image/webgif/mr-stereo.gif" style="width:180px!important; margin-left: 20px;background-color: red;">
       <img src="./../assets/media/image/walk.gif">
       <img src="big-alfredo.png">
@@ -31,3 +31,4 @@ const media=`
       <img src="big-alfredo.png">
    </a>
 `
+//https://rb.gy/gqldkr

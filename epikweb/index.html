@@ -103,6 +103,9 @@
 
 			/*border: 1px solid red;*/
 		}
+		#speed-display{opacity:0;color: gray; font-family: monospace;}
+
+		#papafunk td:nth-child(1){padding: 4.8px 3px 0 0}
 		#papafunk td:nth-child(2){width: 5px;padding-left: 3px}
 
 		.slider {
@@ -131,7 +134,6 @@
 			border: none;
 		}
 
-		#speed-display{opacity:0;}
 
 </style>
 </head>
@@ -154,20 +156,14 @@
 		function setDarkModeStyles(){
 			document.body.style.setProperty('background-color', '#1d1b22');
 		  document.body.style.setProperty('color', 'white');
+		  hackerImg.src="../assets/media/image/O.png";
 		}
 		function setLightModeStyles(){
 			document.body.style.setProperty('background-color', 'white');
 		  document.body.style.setProperty('color', 'black');
+		  hackerImg.src="../assets/media/image/hacker-meme.png";
 		}
 
-			//aplicar el modo oscuro si está guardado en localStorage
-		function applyDarkMode() {
-		   if (localStorage.getItem('dark-mode') === 'enabled') {
-		      // document.documentElement.style.setProperty('color-scheme', 'dark');
-		   		setDarkModeStyles();
-		      hackerImg.src="../assets/media/image/O.png";
-		   }
-		}
 			//cargar valor guardado
 		function loadInputValue() {
 		   	const savedInputValue = localStorage.getItem('input-value');
@@ -175,20 +171,30 @@
 		    	darkmode.value = savedInputValue;
 		   }
 		}
+
+			//aplicar el modo oscuro si está guardado en localStorage
+		function applyDarkMode() {
+		   if (localStorage.getItem('dark-mode') === 'enabled') {
+		      // document.documentElement.style.setProperty('color-scheme', 'dark');
+		   		setDarkModeStyles();
+		   		loadInputValue();
+		      hackerImg.src="../assets/media/image/O.png";
+		   }
+		}
+
+		// applyDarkMode() y loadInputValue() se ejecutan al cargar la página.
+		// no estan abajito del todo para que carguen antes.)
 		applyDarkMode();
-		loadInputValue();
 		
 		darkmode.addEventListener('keyup', function() {
 			if (this.value.toLowerCase() === darkmode_input) {
 			   	setDarkModeStyles();
 			   	localStorage.setItem('dark-mode', 'enabled');
 			   	localStorage.setItem('input-value', this.value); // guardar valor del input en localStorage
-			   	hackerImg.src="../assets/media/image/O.png";
 			} else {
 					setLightModeStyles();
 			   	localStorage.setItem('dark-mode', 'disabled');
 			   	localStorage.setItem('input-value', '');
-			   	hackerImg.src="../assets/media/image/hacker-meme.png";
 			}
 		});
 		</script>
@@ -230,7 +236,12 @@ function checkParams(){
 		<tr>
 			<td id="speed-display"></td>
 			<td>
-				<input type="range" min="0" max="20" value="0" class="slider" id="speed-slider" orient=vertical oninput="SpeedSliderUpdate()">
+				<input type="range" class="slider" id="speed-slider" orient=vertical
+					min="0"
+					max="20"
+					value="0"
+					oninput="SpeedSliderUpdate()"
+					>
 			</td>
 		</tr>
 	</table>
@@ -266,16 +277,16 @@ function usefulTip(){
   if(e == 1 && !url.searchParams.has('noalert')){alert(useful_tips[0]);} //el tip no se muestra si noalert está presente.
 }
 
-window.onload=(event)=>{
-	checkParams();
- 	usefulTip();
-};
-
 // when click on div, open popup
 function clickhere() {
 	var popup = document.getElementById("Popup");
 	popup.classList.toggle("show");
 }
+
+window.onload=(event)=>{
+	checkParams();
+ 	usefulTip();
+};
 </script>
 </body>	
 <html>
